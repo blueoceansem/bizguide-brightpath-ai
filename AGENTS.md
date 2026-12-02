@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Landing page sections live in src/routes/index.tsx; shared animated pieces (Reveal, NetworkBackground) in src/components/landing/ — why: single-page LP, reusable motion primitives.
+- Entrance animations use the `.reveal` class + IntersectionObserver, disabled under prefers-reduced-motion — why: no animation library needed.
