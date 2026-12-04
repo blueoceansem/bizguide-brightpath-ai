@@ -283,10 +283,47 @@ function SocialProof() {
 
 const sizes = ["1 a 4", "5 a 10", "11 a 30", "Mais de 30"];
 
+// Webhook do Make (cenário "custom webhook") que recebe os leads do formulário.
+const MAKE_WEBHOOK_URL = "https://hook.us1.make.com/lj2kmms0xohcz2hmg8lo5wxyik7a7ubx";
+
 function DemoForm() {
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState(false);
   const [size, setSize] = useState("");
-  const onSubmit = (e: FormEvent) => { e.preventDefault(); setSent(true); };
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (sending) return;
+    setSending(true);
+    setError(false);
+    const data = Object.fromEntries(new FormData(e.currentTarget).entries());
+    const params = new URLSearchParams(window.location.search);
+    const payload = {
+      ...data,
+      origem: "LP BizGuideAI",
+      pagina: window.location.href,
+      utm_source: params.get("utm_source") ?? "",
+      utm_medium: params.get("utm_medium") ?? "",
+      utm_campaign: params.get("utm_campaign") ?? "",
+      utm_content: params.get("utm_content") ?? "",
+      utm_term: params.get("utm_term") ?? "",
+      enviado_em: new Date().toISOString(),
+    };
+    try {
+      const res = await fetch(MAKE_WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({ event: "lead_form_submit" });
+      setSent(true);
+    } catch {
+      setError(true);
+    } finally {
+      setSending(false);
+    }
+  };
   const input = "w-full rounded-lg border border-input bg-background px-4 py-3 text-sm outline-hidden transition focus:border-brand focus:ring-3 focus:ring-brand/15";
   return (
     <section id="demonstracao" className="relative overflow-hidden bg-hero-navy py-24 text-navy-foreground sm:py-32">
@@ -321,9 +358,12 @@ function DemoForm() {
                     ))}
                   </div>
                 </fieldset>
-                <button type="submit" className="group mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-button px-6 py-3.5 font-semibold text-primary-foreground shadow-glow transition hover:-translate-y-0.5">
-                  Quero uma demonstração! <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                <button type="submit" disabled={sending} className="group mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-button px-6 py-3.5 font-semibold text-primary-foreground shadow-glow transition hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-70">
+                  {sending ? "Enviando..." : "Quero uma demonstração!"} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
                 </button>
+                {error && (
+                  <p role="alert" className="text-center text-sm text-destructive">Não foi possível enviar agora. Tente novamente em instantes.</p>
+                )}
               </form>
             )}
           </div>
