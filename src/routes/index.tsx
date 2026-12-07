@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import {
   ArrowRight, Users, CalendarClock, FileStack, TimerOff, Sparkles, Palette, Workflow, LayoutDashboard,
-  BrainCircuit, Target, ShieldCheck, Presentation, FileText, Eye, GraduationCap, CheckCircle2, Quote, Star,
+  BrainCircuit, Target, ShieldCheck, Presentation, FileText, Eye, GraduationCap, CheckCircle2, Quote,
   Zap, Building2, TrendingUp, Bot,
 } from "lucide-react";
 import logo from "@/assets/logo-bizguideai.png.asset.json";
@@ -249,31 +249,54 @@ function Benefits() {
   );
 }
 
-const testimonials = [
-  { q: "Hoje toda a equipe conduz o diagnóstico da mesma forma, e o cliente acompanha o plano no nosso painel, com a nossa marca.", n: "Mariana Costa", r: "Sócia, Rumo Consultoria" },
-  { q: "As reuniões mudaram: chegamos com indicadores e pendências organizados e usamos o tempo para decidir os próximos passos.", n: "Ricardo Alves", r: "Diretor, Vetor Gestão" },
-  { q: "Os relatórios que levavam dias agora saem a partir da própria jornada, só revisamos antes de enviar.", n: "Fernanda Lima", r: "Consultora líder, Prisma Estratégia" },
+const testimonials: { name: string; role: string; quote: string; specialty?: string }[] = [
+  {
+    name: "Kátia Regina Cortez",
+    role: "Fundadora | KRC Assessoria",
+    quote: "O BizGuideAI representa uma importante evolução na aplicação da inteligência artificial à gestão empresarial, contribuindo para uma abordagem mais estruturada e estratégica na tomada de decisões. Integrar conhecimento, tecnologia e boas práticas de gestão para transformar informações em resultados para gerar valor sustentável para as empresas.",
+    specialty: "Finance, Technology & Business Transformation",
+  },
+  {
+    name: "Simone Martins",
+    role: "Controller | SM Serviços Administrativos",
+    quote: "A proposta do BizGuideAI é inovadora ao integrar inteligência artificial, planejamento estratégico e boas práticas de gestão empresarial em uma única plataforma, tornando esses recursos mais acessíveis às pequenas e médias empresas.",
+  },
+  {
+    name: "Jurandir Naldis",
+    role: "Controller | Mueller/Tecnoplast",
+    quote: "O BizGuideAI é uma solução que aproxima a inteligência artificial da realidade das empresas, com potencial para aumentar a produtividade e agregar valor ao trabalho de consultores, contadores e profissionais de controladoria.",
+  },
+  {
+    name: "Evandro Alerico",
+    role: "Contabilista e Fundador | Múltiplos Contabilidade",
+    quote: "Como contador que atende pequenas empresas, utilizo o BizGuideAI na Múltiplos Contabilidade como uma ferramenta de apoio para orientar meus clientes. A plataforma reúne inteligência artificial, planejamento estratégico e boas práticas de gestão, ajudando a transformar informações em ações práticas para o dia a dia dos negócios. É um recurso que fortalece nosso trabalho consultivo e ajuda os empresários a tomar decisões com mais clareza e segurança.",
+  },
 ];
 
 function SocialProof() {
   return (
-    <section className="relative bg-soft-glow py-24 sm:py-32">
+    <section aria-labelledby="depoimentos-title" className="relative bg-soft-glow py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="text-center"><Reveal><Pill>Quem usa, recomenda</Pill></Reveal></div>
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {testimonials.map((t, i) => (
-            <Reveal key={t.n} delay={i * 120}>
-              <figure className="group relative h-full rounded-2xl border border-border bg-background p-7 shadow-card transition duration-300 hover:-translate-y-1">
-                <div className="absolute inset-x-0 top-0 h-1 rounded-t-2xl bg-gradient-button" />
-                <Quote className="animate-icon size-8 text-brand/30" />
-                <div className="mt-3 flex gap-0.5 text-brand">{Array.from({ length: 5 }, (_, k) => <Star key={k} className="size-4 fill-current" />)}</div>
-                <blockquote className="mt-4 leading-relaxed">“{t.q}”</blockquote>
-                <figcaption className="mt-6 flex items-center gap-3">
-                  <div className="flex size-10 items-center justify-center rounded-full bg-gradient-button text-sm font-semibold text-primary-foreground">{t.n.charAt(0)}</div>
-                  <div><p className="text-sm font-semibold">{t.n}</p><p className="text-xs text-muted-foreground">{t.r}</p></div>
-                </figcaption>
-              </figure>
-            </Reveal>
+        <h2 id="depoimentos-title" className="text-center text-3xl font-bold tracking-tight sm:text-4xl">
+          O que dizem sobre o BizGuideAI
+        </h2>
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
+          {testimonials.map(({ name, role, quote, specialty }) => (
+            <figure key={name} className="relative flex h-full flex-col rounded-2xl border border-border bg-background p-6 shadow-card sm:p-7">
+              <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 rounded-t-2xl bg-gradient-button" />
+              <Quote aria-hidden="true" className="size-8 text-brand/30" />
+              <blockquote className="mb-6 mt-4 leading-relaxed">“{quote}”</blockquote>
+              <figcaption className="mt-auto flex items-center gap-3">
+                <div aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gradient-button text-sm font-semibold text-primary-foreground">
+                  {name.charAt(0)}
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold">{name}</p>
+                  <p className="text-xs text-muted-foreground">{role}</p>
+                  {specialty && <p className="mt-1 text-xs text-muted-foreground">{specialty}</p>}
+                </div>
+              </figcaption>
+            </figure>
           ))}
         </div>
       </div>
